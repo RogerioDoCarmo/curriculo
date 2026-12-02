@@ -15,11 +15,12 @@ import { test, expect, type Page } from "@playwright/test";
 import { setCookieConsentBeforeLoad } from "./helpers/dismissCookieBanner";
 
 const OMNIMORSE_VIDEO_EN = "OmniMorse App — encode, decode and learn Morse code";
-const MIROJI_VIDEO_EN = "Miroji: just a mirror, with zoom, flip and flashlight (Android & iOS)"; // newest post overall
-const OFFLINE_DETECTOR_EN = "Launching offline-detector"; // newest LinkedIn post
+const NEWEST_EN = "Running my resume site on a 2011 Nintendo 3DS"; // newest post overall, and newest LinkedIn post
+const MIROJI_VIDEO_EN = "Miroji: just a mirror, with zoom, flip and flashlight (Android & iOS)";
+const OFFLINE_DETECTOR_EN = "Launching offline-detector";
 const OLDEST_EN = "Useful tools for beginners in web development";
-const TOTAL_POSTS = 10;
-const LINKEDIN_POSTS = 8;
+const TOTAL_POSTS = 11;
+const LINKEDIN_POSTS = 9;
 const YOUTUBE_POSTS = 2;
 
 /** The card buttons on the page (each card is one button named "View details for …", per locale). */
@@ -52,7 +53,7 @@ test.describe("Posts page", () => {
     const names = await cards(page).evaluateAll((els) =>
       els.map((el) => el.getAttribute("aria-label"))
     );
-    expect(names[0]).toBe(`View details for ${MIROJI_VIDEO_EN}`);
+    expect(names[0]).toBe(`View details for ${NEWEST_EN}`);
     expect(names.at(-1)).toBe(`View details for ${OLDEST_EN}`);
   });
 
@@ -134,7 +135,7 @@ test.describe("Posts page", () => {
   test("steps through every post with Prev/Next, wrapping", async ({ page }) => {
     await page.goto("/en/posts/");
 
-    await page.getByRole("button", { name: `View details for ${MIROJI_VIDEO_EN}` }).click();
+    await page.getByRole("button", { name: `View details for ${NEWEST_EN}` }).click();
     const dialog = page.getByRole("dialog");
     await dialog.getByRole("button", { name: "Previous post" }).click();
 
