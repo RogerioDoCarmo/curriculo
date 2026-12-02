@@ -17,11 +17,13 @@
 import { test, expect, type Page } from "@playwright/test";
 import { setCookieConsentBeforeLoad } from "./helpers/dismissCookieBanner";
 
-// Newest first: the Miroji video, the offline-detector launch post, then the
-// OmniMorse launch post. The OmniMorse video, the AI agents post and the two
-// 2026-09-13 posts (deep-links-article/post, which tie on date and are
-// ordered by id) now all fall outside the latest three.
-const NEWEST_EN = "Miroji: just a mirror, with zoom, flip and flashlight (Android & iOS)";
+// Newest first: the 3DS legacy page post, the Miroji video, then the
+// offline-detector launch post. The OmniMorse launch post, the OmniMorse
+// video, the AI agents post and the two 2026-09-13 posts (deep-links-article/
+// post, which tie on date and are ordered by id) now all fall outside the
+// latest three.
+const NEWEST_EN = "Running my resume site on a 2011 Nintendo 3DS";
+const MIROJI_EN = "Miroji: just a mirror, with zoom, flip and flashlight (Android & iOS)";
 const OFFLINE_DETECTOR_EN = "Launching offline-detector";
 const OFFLINE_DETECTOR_PT = "Lançamento do offline-detector";
 const RELEASE_EN = "Launching OmniMorse";
@@ -84,12 +86,13 @@ test.describe("Posts section", () => {
     await page.goto("/en/#posts");
     const section = page.locator('section[id="posts"]');
 
-    for (const title of [NEWEST_EN, OFFLINE_DETECTOR_EN, RELEASE_EN]) {
+    for (const title of [NEWEST_EN, MIROJI_EN, OFFLINE_DETECTOR_EN]) {
       await expect(
         section.getByRole("button", { name: `View details for ${title}` }).first()
       ).toBeVisible();
     }
     for (const title of [
+      RELEASE_EN,
       OMNIMORSE_VIDEO_EN,
       AGENTS_EN,
       ARTICLE_EN,
@@ -172,7 +175,7 @@ test.describe("Posts section", () => {
     const dialog = await openPost(page, NEWEST_EN);
     // Previous from the first wraps to the last of the three — not to the oldest post.
     await dialog.getByRole("button", { name: "Previous post" }).click();
-    await expect(dialog.getByRole("heading", { name: RELEASE_EN })).toBeVisible();
+    await expect(dialog.getByRole("heading", { name: OFFLINE_DETECTOR_EN })).toBeVisible();
 
     await dialog.getByRole("button", { name: "Next post" }).click();
     await expect(dialog.getByRole("heading", { name: NEWEST_EN })).toBeVisible();
@@ -248,7 +251,7 @@ test.describe("Posts section", () => {
     const section = page.locator('section[id="posts"]');
 
     const cover = section
-      .getByRole("button", { name: `View details for ${NEWEST_EN}` })
+      .getByRole("button", { name: `View details for ${MIROJI_EN}` })
       .first()
       .locator("img");
     // Retried as a whole: on phones the carousel replaces the hydration-time
