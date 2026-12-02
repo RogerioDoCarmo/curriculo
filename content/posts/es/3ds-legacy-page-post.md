@@ -6,7 +6,7 @@ title: "Mi currículum funcionando en un Nintendo 3DS de 2011"
 description: "Una versión en HTML puro de mi sitio, pensada para cargar en el navegador original del Nintendo 3DS — y la historia de HTTPS/Let's Encrypt detrás de GitHub Pages."
 url: "https://lnkd.in/p/d4jG8xfR"
 image: /images/posts/3ds-legacy-page-post-cover.webp
-language: pt-BR
+language: es
 featured: true
 date: "2026-12-01"
 ---
