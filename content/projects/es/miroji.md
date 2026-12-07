@@ -4,6 +4,7 @@ title: Miroji
 description: App de espejo con cámara frontal publicada en la App Store, Google Play y F-Droid, usada como caso de estudio de arquitectura hexagonal, pruebas automatizadas y CI/CD
 featured: true
 date: 2026-08-18
+order: 5
 technologies:
   - React Native 0.81
   - Expo SDK 54
@@ -22,6 +23,7 @@ liveUrl: https://rogeriodocarmo.github.io/mirror_app/
 appStoreUrl: https://apps.apple.com/us/app/miroji/id6774924907
 playStoreUrl: https://play.google.com/store/apps/details?id=com.rogeriodocarmo.miroji
 fdroidUrl: https://f-droid.org/es/packages/com.rogeriodocarmo.miroji
+videoUrl: https://youtu.be/x4I-w_m2X3Y
 images:
   - /images/projects/miroji.png
 ---
