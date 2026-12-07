@@ -132,6 +132,7 @@
     "fast-uri": "^3.1.8",
     "sharp": ">=0.35.5",
     "brace-expansion": ">=5.1.2",
+    "websocket-driver": ">=0.8.3",
     "@firebase/firestore": {
       "@grpc/grpc-js": "~1.14.5"
     },
