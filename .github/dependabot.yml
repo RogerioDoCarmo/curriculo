@@ -69,15 +69,19 @@ updates:
       # "Change preferences" specs (437/477) and develop went red after #380;
       # an A/B on the E2E matrix was green twice on 1.61.0 and red on 1.62.1.
       # develop passes everything on 1.61.0, which is pinned exactly in
-      # package.json. 1.64.x is included too: a grouped dependency-dependencies
-      # PR (#399, 2026-10-19) bumped past the 1.62.x/1.63.x block to 1.64.1
-      # un-A/B-tested, which would have silently lifted the pin. Remove each
-      # entry only once that specific version has passed its own A/B run on
-      # the E2E matrix against 1.61.0.
+      # package.json. A per-version list (1.62.x/1.63.x/1.64.x) was tried
+      # first, but grouped bumps kept jumping past its end: #399 (2026-10-19)
+      # landed un-A/B-tested on 1.64.1, and #525/#538 (2026-12-06) landed on
+      # 1.65.1/1.65.2, reproducing the same WebKit/mobile-safari/firefox
+      # failures both times. Blocking everything above 1.61.0 closes that
+      # gap for good. Widen the range back down (e.g. to ">1.61.0 <1.65.0")
+      # only once the newer series has passed its own A/B run on the E2E
+      # matrix against 1.61.0 — never let a grouped PR lift the pin
+      # untested.
       - dependency-name: "@playwright/test"
-        versions: ["1.62.x", "1.63.x", "1.64.x"]
+        versions: [">1.61.0"]
       - dependency-name: "playwright"
-        versions: ["1.62.x", "1.63.x", "1.64.x"]
+        versions: [">1.61.0"]
 
     # Allow both direct and indirect dependencies
     allow:
