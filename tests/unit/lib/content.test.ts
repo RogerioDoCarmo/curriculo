@@ -718,6 +718,18 @@ Body`
       }
     });
 
+    it("links OmniMorse to its F-Droid page in each locale's language", async () => {
+      const expected: Record<string, string> = {
+        "pt-BR": "https://f-droid.org/pt/packages/com.rogeriodocarmo.morse",
+        en: "https://f-droid.org/en/packages/com.rogeriodocarmo.morse",
+        es: "https://f-droid.org/es/packages/com.rogeriodocarmo.morse",
+      };
+      for (const [locale, url] of Object.entries(expected)) {
+        const omnimorse = (await getProjects(locale)).find((p) => p.id === "omnimorse");
+        expect(omnimorse?.fdroidUrl).toBe(url);
+      }
+    });
+
     it("only uses video URLs that point at YouTube", async () => {
       for (const project of await getProjects("en")) {
         if (project.videoUrl) {
