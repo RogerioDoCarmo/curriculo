@@ -134,6 +134,8 @@
     "brace-expansion": ">=5.1.6",
     "websocket-driver": ">=0.8.3",
     "re2js": "^2.8.7",
+    "minimatch": ">=11.0.8",
+    "glob": ">=14.0.6",
     "@firebase/firestore": {
       "@grpc/grpc-js": "~1.14.5"
     },
