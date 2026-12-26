@@ -214,11 +214,11 @@ test.describe("Posts section", () => {
     });
     await expect(dialog.locator("iframe")).toHaveAttribute(
       "src",
-      "https://www.youtube-nocookie.com/embed/CcyTyHB7n_M"
+      "https://www.youtube-nocookie.com/embed/8r_l3Gqp3tE"
     );
     await expect(
       dialog.getByRole("link", { name: "Watch on YouTube (opens in a new tab)" })
-    ).toHaveAttribute("href", "https://youtu.be/CcyTyHB7n_M");
+    ).toHaveAttribute("href", "https://youtu.be/8r_l3Gqp3tE");
   });
 
   test("opens a deep-linked post older than the latest three, without Prev/Next", async ({
