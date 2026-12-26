@@ -730,6 +730,15 @@ Body`
       }
     });
 
+    it("links OmniMorse to its Google Play listing in every locale", async () => {
+      for (const locale of ["pt-BR", "en", "es"]) {
+        const omnimorse = (await getProjects(locale)).find((p) => p.id === "omnimorse");
+        expect(omnimorse?.playStoreUrl).toBe(
+          "https://play.google.com/store/apps/details?id=com.rogeriodocarmo.morse"
+        );
+      }
+    });
+
     it("only uses video URLs that point at YouTube", async () => {
       for (const project of await getProjects("en")) {
         if (project.videoUrl) {
