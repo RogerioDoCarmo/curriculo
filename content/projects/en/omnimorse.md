@@ -1,7 +1,7 @@
 ---
 id: omnimorse
 title: OmniMorse
-description: Morse code translator for Android and iOS (type, speak or tap it in; play it back as sound, flash, screen or vibration), built as a case study in hexagonal architecture and testing. Available on the App Store and F-Droid
+description: Morse code translator for Android and iOS (type, speak or tap it in; play it back as sound, flash, screen or vibration), built as a case study in hexagonal architecture and testing. Available on the App Store, Google Play and F-Droid
 featured: false
 date: 2026-10-04
 order: 1
@@ -19,6 +19,7 @@ technologies:
   - Firebase Crashlytics
 repoUrl: https://github.com/RogerioDoCarmo/morse_app
 appStoreUrl: https://apps.apple.com/us/app/omni-morse/id6805992452
+playStoreUrl: https://play.google.com/store/apps/details?id=com.rogeriodocarmo.morse
 fdroidUrl: https://f-droid.org/en/packages/com.rogeriodocarmo.morse
 videoUrl: https://youtu.be/CcyTyHB7n_M
 images:
@@ -33,7 +34,7 @@ A message can go out as sound, as the camera flash, as a flashing screen or as v
 
 ## Status
 
-OmniMorse is live on the App Store for iOS and, since December 2026, on F-Droid for Android, where the catalogue builds it from source with no crash reporting, no update checks and no internet permission. On Google Play it is still in closed testing. The source code is open under the MIT license, and the project's [privacy policy](https://rogeriodocarmo.github.io/morse_app/privacy-policy.html) is already published.
+OmniMorse is live on the App Store for iOS and, since December 2026, on Google Play and F-Droid for Android. F-Droid builds it from source with no crash reporting, no update checks and no internet permission. The source code is open under the MIT license, and the project's [privacy policy](https://rogeriodocarmo.github.io/morse_app/privacy-policy.html) is already published.
 
 ## Engineering
 
