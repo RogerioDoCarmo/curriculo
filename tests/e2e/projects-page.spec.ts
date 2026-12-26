@@ -204,6 +204,26 @@ test.describe("Projects page", () => {
     }
   });
 
+  test("OmniMorse's dialog links to the App Store, Google Play and F-Droid", async ({ page }) => {
+    await page.goto("/en/projects/?project=omnimorse", { waitUntil: "domcontentloaded" });
+    const dialog = page.getByRole("dialog");
+
+    const playStoreLink = dialog.getByRole("link", { name: /get it on google play/i });
+    await expect(playStoreLink).toBeVisible({ timeout: 10000 });
+    await expect(playStoreLink).toHaveAttribute(
+      "href",
+      "https://play.google.com/store/apps/details?id=com.rogeriodocarmo.morse"
+    );
+    await expect(dialog.getByRole("link", { name: /download on the app store/i })).toHaveAttribute(
+      "href",
+      "https://apps.apple.com/us/app/omni-morse/id6805992452"
+    );
+    await expect(dialog.getByRole("link", { name: /get it on f-droid/i })).toHaveAttribute(
+      "href",
+      "https://f-droid.org/en/packages/com.rogeriodocarmo.morse"
+    );
+  });
+
   test("GNSS Skyplot's dialog has a button to its YouTube video, in every language", async ({
     page,
   }) => {
