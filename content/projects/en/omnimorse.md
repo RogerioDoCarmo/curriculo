@@ -21,7 +21,7 @@ repoUrl: https://github.com/RogerioDoCarmo/morse_app
 appStoreUrl: https://apps.apple.com/us/app/omni-morse/id6805992452
 playStoreUrl: https://play.google.com/store/apps/details?id=com.rogeriodocarmo.morse
 fdroidUrl: https://f-droid.org/en/packages/com.rogeriodocarmo.morse
-videoUrl: https://youtu.be/CcyTyHB7n_M
+videoUrl: https://youtu.be/8r_l3Gqp3tE
 images:
   - /images/projects/omnimorse.png
 ---

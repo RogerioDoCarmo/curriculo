@@ -199,7 +199,7 @@ test.describe("Projects page", () => {
       const dialog = page.getByRole("dialog");
       const link = dialog.getByRole("link", { name: new RegExp(`^${label}`) });
       await expect(link).toBeVisible({ timeout: 10000 });
-      await expect(link).toHaveAttribute("href", "https://youtu.be/CcyTyHB7n_M");
+      await expect(link).toHaveAttribute("href", "https://youtu.be/8r_l3Gqp3tE");
       await expect(link).toHaveAttribute("target", "_blank");
     }
   });
