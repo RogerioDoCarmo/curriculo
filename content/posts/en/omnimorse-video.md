@@ -4,7 +4,7 @@ platform: youtube
 kind: video
 title: "OmniMorse App — encode, decode and learn Morse code"
 description: "A video about OmniMorse, my Morse code app for Android and iOS: encode text, decode it and learn Morse."
-url: "https://youtu.be/CcyTyHB7n_M"
+url: "https://youtu.be/8r_l3Gqp3tE"
 language: en
 featured: false
 date: "2026-10-04"

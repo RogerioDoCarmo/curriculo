@@ -713,8 +713,8 @@ Body`
     it("gives OmniMorse the same YouTube video in every locale, and it is a real video link", async () => {
       for (const locale of ["pt-BR", "en", "es"]) {
         const omnimorse = (await getProjects(locale)).find((p) => p.id === "omnimorse");
-        expect(omnimorse?.videoUrl).toBe("https://youtu.be/CcyTyHB7n_M");
-        expect(getYouTubeVideoId(omnimorse?.videoUrl ?? "")).toBe("CcyTyHB7n_M");
+        expect(omnimorse?.videoUrl).toBe("https://youtu.be/8r_l3Gqp3tE");
+        expect(getYouTubeVideoId(omnimorse?.videoUrl ?? "")).toBe("8r_l3Gqp3tE");
       }
     });
 
