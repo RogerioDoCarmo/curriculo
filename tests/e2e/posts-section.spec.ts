@@ -17,15 +17,16 @@
 import { test, expect, type Page } from "@playwright/test";
 import { setCookieConsentBeforeLoad } from "./helpers/dismissCookieBanner";
 
-// Newest first: the 3DS legacy page post, the Miroji video, then the
-// offline-detector launch post. The OmniMorse launch post, the OmniMorse
+// Newest first: the Lurk Squads video, the 3DS legacy page post, then the
+// Miroji video. The offline-detector and OmniMorse launch posts, the OmniMorse
 // video, the AI agents post and the two 2026-09-13 posts (deep-links-article/
 // post, which tie on date and are ordered by id) now all fall outside the
 // latest three.
-const NEWEST_EN = "Running my resume site on a 2011 Nintendo 3DS";
+const NEWEST_EN = "Lurk Squads: your groups of live Twitch streams in one click";
+const THREEDS_EN = "Running my resume site on a 2011 Nintendo 3DS";
+const THREEDS_PT = "Rodando meu currículo num Nintendo 3DS de 2011";
 const MIROJI_EN = "Miroji: just a mirror, with zoom, flip and flashlight (Android & iOS)";
 const OFFLINE_DETECTOR_EN = "Launching offline-detector";
-const OFFLINE_DETECTOR_PT = "Lançamento do offline-detector";
 const RELEASE_EN = "Launching OmniMorse";
 const OMNIMORSE_VIDEO_EN = "OmniMorse App — encode, decode and learn Morse code";
 const AGENTS_EN = "Two AI agents, one Git repository";
@@ -86,12 +87,13 @@ test.describe("Posts section", () => {
     await page.goto("/en/#posts");
     const section = page.locator('section[id="posts"]');
 
-    for (const title of [NEWEST_EN, MIROJI_EN, OFFLINE_DETECTOR_EN]) {
+    for (const title of [NEWEST_EN, THREEDS_EN, MIROJI_EN]) {
       await expect(
         section.getByRole("button", { name: `View details for ${title}` }).first()
       ).toBeVisible();
     }
     for (const title of [
+      OFFLINE_DETECTOR_EN,
       RELEASE_EN,
       OMNIMORSE_VIDEO_EN,
       AGENTS_EN,
@@ -128,13 +130,11 @@ test.describe("Posts section", () => {
     await page.goto("/en/#posts");
     const section = page.locator('section[id="posts"]');
 
-    const card = section
-      .getByRole("button", { name: `View details for ${OFFLINE_DETECTOR_EN}` })
-      .first();
+    const card = section.getByRole("button", { name: `View details for ${THREEDS_EN}` }).first();
     await expect(card).toBeVisible();
     await expect(card).toContainText("LinkedIn");
     await expect(card).toContainText("Post");
-    await expect(card).toContainText("Nov 2026");
+    await expect(card).toContainText("Dec 2026");
     await expect(card).toContainText("In Portuguese");
   });
 
@@ -142,9 +142,7 @@ test.describe("Posts section", () => {
     await page.goto("/pt-BR/#posts");
     const section = page.locator('section[id="posts"]');
 
-    const card = section
-      .getByRole("button", { name: `Ver detalhes de ${OFFLINE_DETECTOR_PT}` })
-      .first();
+    const card = section.getByRole("button", { name: `Ver detalhes de ${THREEDS_PT}` }).first();
     await expect(card).toBeVisible();
     await expect(card).toContainText("Post");
     await expect(card).not.toContainText("Em português");
@@ -157,14 +155,11 @@ test.describe("Posts section", () => {
   test("opens a post and links out to LinkedIn in a new tab", async ({ page }) => {
     await page.goto("/en/#posts");
 
-    const dialog = await openPost(page, OFFLINE_DETECTOR_EN);
+    const dialog = await openPost(page, THREEDS_EN);
 
-    await expect(dialog.getByRole("heading", { name: OFFLINE_DETECTOR_EN })).toBeVisible();
+    await expect(dialog.getByRole("heading", { name: THREEDS_EN })).toBeVisible();
     const link = dialog.getByRole("link", { name: "Read on LinkedIn (opens in a new tab)" });
-    await expect(link).toHaveAttribute(
-      "href",
-      "https://www.linkedin.com/posts/rogeriodocarmo_react-reactnative-typescript-ugcPost-7523925227072978944-Qxb9/"
-    );
+    await expect(link).toHaveAttribute("href", "https://lnkd.in/p/d4jG8xfR");
     await expect(link).toHaveAttribute("target", "_blank");
     await expect(link).toHaveAttribute("rel", "noopener noreferrer");
   });
@@ -175,7 +170,7 @@ test.describe("Posts section", () => {
     const dialog = await openPost(page, NEWEST_EN);
     // Previous from the first wraps to the last of the three — not to the oldest post.
     await dialog.getByRole("button", { name: "Previous post" }).click();
-    await expect(dialog.getByRole("heading", { name: OFFLINE_DETECTOR_EN })).toBeVisible();
+    await expect(dialog.getByRole("heading", { name: MIROJI_EN })).toBeVisible();
 
     await dialog.getByRole("button", { name: "Next post" }).click();
     await expect(dialog.getByRole("heading", { name: NEWEST_EN })).toBeVisible();
@@ -187,9 +182,9 @@ test.describe("Posts section", () => {
   test("writes the open post into the URL, keeping the section hash", async ({ page }) => {
     await page.goto("/en/#posts");
 
-    await openPost(page, OFFLINE_DETECTOR_EN);
+    await openPost(page, THREEDS_EN);
 
-    await expect(page).toHaveURL(/\?post=offline-detector-release-post#posts$/);
+    await expect(page).toHaveURL(/\?post=3ds-legacy-page-post#posts$/);
   });
 
   test("opens a deep-linked post on arrival", async ({ page }) => {
@@ -219,6 +214,22 @@ test.describe("Posts section", () => {
     await expect(
       dialog.getByRole("link", { name: "Watch on YouTube (opens in a new tab)" })
     ).toHaveAttribute("href", "https://youtu.be/8r_l3Gqp3tE");
+  });
+
+  test("plays the Lurk Squads video in its dialog", async ({ page }) => {
+    await page.goto("/en/?post=lurk-squads-video#posts", { waitUntil: "domcontentloaded" });
+
+    const dialog = page.getByRole("dialog");
+    await expect(dialog.getByRole("heading", { name: NEWEST_EN })).toBeVisible({
+      timeout: 10000,
+    });
+    await expect(dialog.locator("iframe")).toHaveAttribute(
+      "src",
+      "https://www.youtube-nocookie.com/embed/e_7JHV_B4Us"
+    );
+    await expect(
+      dialog.getByRole("link", { name: "Watch on YouTube (opens in a new tab)" })
+    ).toHaveAttribute("href", "https://youtu.be/e_7JHV_B4Us");
   });
 
   test("opens a deep-linked post older than the latest three, without Prev/Next", async ({
@@ -265,13 +276,11 @@ test.describe("Posts section", () => {
     }).toPass({ timeout: 20000 });
   });
 
+  // All three posts on the home page have a cover, so this one is on the posts page.
   test("a post without a cover shows the platform placeholder instead", async ({ page }) => {
-    await page.goto("/en/#posts");
-    const section = page.locator('section[id="posts"]');
+    await page.goto("/en/posts/");
 
-    const card = section
-      .getByRole("button", { name: `View details for ${OFFLINE_DETECTOR_EN}` })
-      .first();
+    const card = page.getByRole("button", { name: `View details for ${OFFLINE_DETECTOR_EN}` });
     await expect(card).toBeVisible();
     await expect(card.locator("img")).toHaveCount(0);
   });

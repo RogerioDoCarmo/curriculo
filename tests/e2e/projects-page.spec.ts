@@ -17,11 +17,11 @@ import { test, expect, type Page } from "@playwright/test";
 import { setCookieConsentBeforeLoad } from "./helpers/dismissCookieBanner";
 import { waitForHydrated } from "./helpers/stability";
 
-const TOTAL_PROJECTS = 6;
+const TOTAL_PROJECTS = 7;
 // Display order is the hand-picked `order` field: OmniMorse, offline-detector,
-// GNSS Skyplot, INCT GNSS App, Miroji, Android Native Crud.
+// GNSS Skyplot, Lurk Squads, INCT GNSS App, Miroji, Android Native Crud.
 const ON_HOME = ["OmniMorse", "offline-detector", "GNSS Skyplot"];
-const OFF_HOME = ["INCT GNSS App", "Miroji", "Android Native Crud"];
+const OFF_HOME = ["Lurk Squads", "INCT GNSS App", "Miroji", "Android Native Crud"];
 const NOT_ON_HOME = "Android Native Crud";
 
 /** Project cards on the page: each is one button named "View details for …", per locale. */
@@ -152,7 +152,7 @@ test.describe("Projects page", () => {
       timeout: 10000,
     });
     // OmniMorse is first, so Previous wraps all the way to the last project:
-    // unlike the home page's three, this list holds all six.
+    // unlike the home page's three, this list holds all seven.
     await dialog.getByRole("button", { name: "Previous project" }).click();
     await expect(dialog.getByRole("heading", { name: NOT_ON_HOME })).toBeVisible();
   });
@@ -182,6 +182,24 @@ test.describe("Projects page", () => {
     await expect(page.getByRole("dialog").getByRole("heading", { name: "OmniMorse" })).toBeVisible({
       timeout: 10000,
     });
+  });
+
+  test("Lurk Squads' dialog links to the Chrome Web Store, with no code link", async ({ page }) => {
+    await page.goto("/en/projects/?project=lurk-squads", { waitUntil: "domcontentloaded" });
+
+    const dialog = page.getByRole("dialog");
+    await expect(dialog.getByRole("heading", { name: "Lurk Squads" })).toBeVisible({
+      timeout: 10000,
+    });
+    await expect(dialog.getByRole("link", { name: "Chrome Web Store" }).first()).toHaveAttribute(
+      "href",
+      "https://chromewebstore.google.com/detail/lurk-squads/fhnhclhcgjiafmfkbkaikiangbadnmeh"
+    );
+    await expect(dialog.getByRole("link", { name: "Live Demo Lurk Squads" })).toHaveAttribute(
+      "href",
+      "https://squads.rogeriodocarmo.com/"
+    );
+    await expect(dialog.getByRole("link", { name: "Repository Lurk Squads" })).toHaveCount(0);
   });
 
   test("OmniMorse's dialog has a button to its YouTube video, in every language", async ({
