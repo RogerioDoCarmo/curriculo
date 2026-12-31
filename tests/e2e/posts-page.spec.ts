@@ -15,13 +15,13 @@ import { test, expect, type Page } from "@playwright/test";
 import { setCookieConsentBeforeLoad } from "./helpers/dismissCookieBanner";
 
 const OMNIMORSE_VIDEO_EN = "OmniMorse App — encode, decode and learn Morse code";
-const NEWEST_EN = "Running my resume site on a 2011 Nintendo 3DS"; // newest post overall, and newest LinkedIn post
+const NEWEST_EN = "Lurk Squads: your groups of live Twitch streams in one click"; // newest post overall
 const MIROJI_VIDEO_EN = "Miroji: just a mirror, with zoom, flip and flashlight (Android & iOS)";
 const OFFLINE_DETECTOR_EN = "Launching offline-detector";
 const OLDEST_EN = "Useful tools for beginners in web development";
-const TOTAL_POSTS = 11;
+const TOTAL_POSTS = 12;
 const LINKEDIN_POSTS = 9;
-const YOUTUBE_POSTS = 2;
+const YOUTUBE_POSTS = 3;
 
 /** The card buttons on the page (each card is one button named "View details for …", per locale). */
 const cards = (page: Page) =>
@@ -65,7 +65,7 @@ test.describe("Posts page", () => {
 
     await expect(chip(page, "LinkedIn")).toHaveAttribute("aria-pressed", "true");
     await expect(chip(page, "All")).toHaveAttribute("aria-pressed", "false");
-    // Everything except the YouTube video.
+    // Everything except the YouTube videos.
     await expect(cards(page)).toHaveCount(LINKEDIN_POSTS);
   });
 
@@ -81,6 +81,7 @@ test.describe("Posts page", () => {
     await expect(
       page.getByRole("button", { name: `View details for ${MIROJI_VIDEO_EN}` })
     ).toBeVisible();
+    await expect(page.getByRole("button", { name: `View details for ${NEWEST_EN}` })).toBeVisible();
 
     // Clicking the active chip again clears the filter.
     await chip(page, "YouTube").click();
@@ -179,7 +180,7 @@ test.describe("Posts page", () => {
     await expect(chip(page, "Todas")).toHaveAttribute("aria-pressed", "true");
 
     await chip(page, "YouTube").click();
-    // Both videos are in English, so on the Portuguese page they say so (WebKit
+    // All three videos are in English, so on the Portuguese page they say so (WebKit
     // capitalises the language name, Chrome does not).
     await expect(cards(page)).toHaveCount(YOUTUBE_POSTS);
     await expect(cards(page).first()).toContainText(/em inglês/i);

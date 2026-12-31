@@ -739,6 +739,81 @@ Body`
       }
     });
 
+    describe("Lurk Squads", () => {
+      const STORE_URL =
+        "https://chromewebstore.google.com/detail/lurk-squads/fhnhclhcgjiafmfkbkaikiangbadnmeh";
+      const EXPECTED: Record<string, { description: string; disclaimer: string; suffix: string }> =
+        {
+          "pt-BR": {
+            description: "Abra e feche seus próprios grupos de lives da Twitch.",
+            disclaimer:
+              "O Lurk Squads é um projeto independente, sem afiliação ou endosso da Twitch.",
+            suffix: "-pt-BR",
+          },
+          en: {
+            description: "Open and close your own groups of live Twitch streams.",
+            disclaimer:
+              "Lurk Squads is an independent project, not affiliated with or endorsed by Twitch.",
+            suffix: "",
+          },
+          es: {
+            description: "Abre y cierra tus propios grupos de directos de Twitch.",
+            disclaimer:
+              "Lurk Squads es un proyecto independiente, sin afiliación ni respaldo de Twitch.",
+            suffix: "",
+          },
+        };
+
+      it.each(Object.entries(EXPECTED))(
+        "is listed fourth in %s, with its store link, home page and disclaimer",
+        async (locale, { description, disclaimer }) => {
+          const projects = await getProjects(locale);
+          const lurk = projects.find((p) => p.id === "lurk-squads");
+
+          expect(lurk?.order).toBe(4);
+          expect(lurk?.description.startsWith(description)).toBe(true);
+          expect(lurk?.liveUrl).toBe("https://squads.rogeriodocarmo.com/");
+          expect(lurk?.longDescription).toContain(`(${STORE_URL})`);
+          expect(lurk?.longDescription).toContain(
+            "(https://squads.rogeriodocarmo.com/privacy-policy.html)"
+          );
+          expect(lurk?.longDescription).toContain(disclaimer);
+        }
+      );
+
+      // The source is private, so no code link; `mockData: false` keeps the
+      // missing repository from earning the card a "Mock data" badge.
+      it.each(Object.keys(EXPECTED))(
+        "has no code link and is not mock data in %s",
+        async (locale) => {
+          const lurk = (await getProjects(locale)).find((p) => p.id === "lurk-squads");
+
+          expect(lurk?.repoUrl).toBeUndefined();
+          expect(lurk?.videoUrl).toBeUndefined();
+          expect(lurk?.mockData).toBe(false);
+          expect(lurk?.longDescription).not.toContain("github.com");
+          expect(lurk?.longDescription).not.toMatch(/youtu\.?be|microsoftedge|addons\.mozilla/);
+          expect(lurk?.longDescription).not.toContain("!");
+        }
+      );
+
+      it.each(Object.entries(EXPECTED))(
+        "ships every screenshot it names in %s",
+        async (locale, { suffix }) => {
+          const lurk = (await getProjects(locale)).find((p) => p.id === "lurk-squads");
+
+          expect(lurk?.images).toEqual([
+            `/images/projects/lurk-squads-live${suffix}.png`,
+            `/images/projects/lurk-squads-pick${suffix}.png`,
+            `/images/projects/lurk-squads-groups${suffix}.png`,
+          ]);
+          for (const image of lurk?.images ?? []) {
+            expect(fs.existsSync(path.join(process.cwd(), "public", image))).toBe(true);
+          }
+        }
+      );
+    });
+
     it("only uses video URLs that point at YouTube", async () => {
       for (const project of await getProjects("en")) {
         if (project.videoUrl) {
@@ -775,6 +850,17 @@ Body`
       expect(titleFor(ptBR, "deep-links-article")).toBe(
         "Implementando Deep Link em um site Next.js"
       );
+    });
+
+    it.each(["pt-BR", "en", "es"])("lists the Lurk Squads video first in %s", async (locale) => {
+      const [newest] = await getPosts(locale);
+
+      expect(newest.id).toBe("lurk-squads-video");
+      expect(newest.platform).toBe("youtube");
+      expect(newest.url).toBe("https://youtu.be/e_7JHV_B4Us");
+      expect(newest.language).toBe("en");
+      expect(newest.date).toBe("2026-12-30");
+      expect(getYouTubeVideoId(newest.url)).toBe("e_7JHV_B4Us");
     });
 
     it("stores every date as an ISO yyyy-mm-dd string", async () => {
